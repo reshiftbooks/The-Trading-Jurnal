@@ -887,5 +887,18 @@ $$('[data-th]').forEach(b=>b.onclick=cycleTheme);
 const dx=$('#demoX');if(dx)dx.onclick=()=>$('#demoBan').classList.add('hide');
 rAdd();updateCount();fiFromUrl();
 </script>
+ <script>
+  window.addEventListener('message', (event) => {
+    if (event.data && event.data.type === 'QUICK_TRADES_SYNC') {
+      const incoming = event.data.payload;
+      if (Array.isArray(incoming) && incoming.length > 0) {
+        const existing = JSON.parse(localStorage.getItem('pendingQuickTrades') || '[]');
+        const merged = existing.concat(incoming);
+        localStorage.setItem('pendingQuickTrades', JSON.stringify(merged));
+        alert(incoming.length + ' quick trade(s) extension se sync ho gaye hain!');
+      }
+    }
+  });
+</script>
 </body>
 </html>
